@@ -1,0 +1,40 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SpotFish 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 12:00+0000\n"
+"PO-Revision-Date: 2026-12-02 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Spanish\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Search…"
+msgstr "Buscar…"
+
+msgid "Applications"
+msgstr "Aplicaciones"
+
+msgid "Files"
+msgstr "Archivos"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Open location"
+msgstr "Abrir ubicación"
+
+msgid "Show %d more…"
+msgstr "Ver %d más…"
+
+msgid "No results found"
+msgstr "Sin resultados"
+
+msgid "Copied"
+msgstr "Copiado"
+
+msgid "Spotlight"
+msgstr "Spotlight"

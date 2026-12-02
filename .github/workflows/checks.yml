@@ -1,0 +1,55 @@
+name: checks
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  translations:
+    name: Translations and assets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install gettext and libxml2
+        run: sudo apt-get update && sudo apt-get install -y gettext libxml2-utils
+
+      - name: Check every catalogue compiles
+        run: |
+          set -e
+          fail=0
+          for po in po/*.po; do
+            echo "== $po"
+            msgfmt --check -o /dev/null "$po" || fail=1
+          done
+          exit $fail
+
+      - name: Catalogues cover the strings of the template
+        run: |
+          python3 - <<'PY'
+          import re, sys, glob
+          def ids(path):
+              text = open(path, encoding="utf-8").read()
+              return set(re.findall(r'^msgid "(.*)"$', text, re.M)) - {""}
+          want = ids("po/spotlight.pot")
+          bad = False
+          for po in sorted(glob.glob("po/*.po")):
+              missing = want - ids(po)
+              if missing:
+                  bad = True
+                  print(f"{po}: missing {sorted(missing)}")
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: Desktop entries and icon are well formed
+        run: |
+          set -e
+          for f in data/*.desktop; do
+            echo "== $f"
+            grep -q '^\[Desktop Entry\]' "$f"
+            grep -q '^Type=Application' "$f"
+            grep -q '^Exec=' "$f"
+          done
+          echo "== data/icons/spotfish.svg"
+          xmllint --noout data/icons/spotfish.svg

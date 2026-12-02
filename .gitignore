@@ -1,0 +1,23 @@
+# Build output
+build/
+cmake-build-*/
+
+# Compiled translations (generated from po/*.po)
+po/locale/
+
+# Local helper programs and snapshots used while developing
+.devtools/
+checkpoints/
+
+# Object files and libraries
+*.o
+*.a
+*.so
+*.so.*
+
+# Editors and OS cruft
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store

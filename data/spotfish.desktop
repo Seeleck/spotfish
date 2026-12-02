@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=SpotFish
+Name[es]=SpotFish
+GenericName=Application and File Launcher
+GenericName[es]=Lanzador de aplicaciones y archivos
+Comment=Search applications, files, and evaluate calculations
+Comment[es]=Busca aplicaciones, archivos y realiza cálculos
+Icon=spotfish
+Exec=spotfish --toggle
+Terminal=false
+Categories=Utility;System;
+Keywords=search;launcher;spotlight;calculator;apps;files;buscar;lanzador;calculadora;
+StartupNotify=false
